@@ -312,7 +312,6 @@ const [newPack, setNewPack] = useState<Pack>({
         .catch((err) => {
           // Token invalide ou expiré - on essaie quand même de charger les données
           // Si ça échoue, l'utilisateur devra se reconnecter
-          console.log('Token peut-être expiré, tentative de chargement...');
           setToken(savedToken);
           setCurrentAdmin(savedAdmin);
           setAuthenticated(true);
@@ -391,17 +390,6 @@ const [newPack, setNewPack] = useState<Pack>({
       
       // Les packs visiteurs sont maintenant chargés directement via getPackVisiteurs
       
-      const statsData = getResultData(results[0], {});
-      const articlesData = getResultData(results[5], []);
-      const typesData = getResultData(results[4], []);
-      
-      console.log('✅ Données chargées avec succès:', {
-        articles: articlesData?.length || 0,
-        types: typesData?.length || 0,
-        visiteurs: getResultData(results[2], [])?.length || 0,
-        commandes: getResultData(results[3], [])?.length || 0,
-        stats: statsData
-      });
     } catch (err: any) {
       console.error('❌ Erreur critique lors du chargement des données:', err);
       alert(`Erreur lors du chargement des données: ${err?.message || 'Erreur inconnue'}\n\nVeuillez vérifier votre connexion et rafraîchir la page.`);
@@ -2011,7 +1999,6 @@ const [newPack, setNewPack] = useState<Pack>({
                           // Vérifier le total après regroupement
                           const totalApresRegroupement = Object.values(articlesMap).reduce((sum: number, qty: any) => sum + qty, 0);
                           // Log de débogage (commenté pour production)
-                          // console.log(`Total après regroupement: ${totalApresRegroupement}, requis: ${newPack.nombre_articles}`);
                           
                           // Construire le tableau final avec articles regroupés
                           const articlesPack: any[] = [];
@@ -3318,7 +3305,6 @@ setSelectedPackVisiteur(null);
                               try {
                                 // Inverser l'état actif : si actif === 1, mettre à 0, sinon mettre à 1
                                 const nouvelEtatActif = item.actif === 1 ? false : true;
-                                console.log(`Changement état commune ${item.commune}: ${item.actif} -> ${nouvelEtatActif ? 1 : 0}`);
                                 await updatePrixLivraison(item.id, { prix: item.prix, actif: nouvelEtatActif }, token!);
                                 await loadData(token!);
                                 alert(`Commune ${nouvelEtatActif ? 'activée' : 'désactivée'} avec succès !`);
@@ -4043,23 +4029,19 @@ setSelectedPackVisiteur(null);
                         normalizedInitial = normalizeBool(initial);
                         const normalizedCurrent = normalizeBool(current);
                         if (normalizedCurrent !== normalizedInitial) {
-                          console.log(`Changement détecté pour ${key}:`, normalizedInitial, '->', normalizedCurrent);
                           return true;
                         }
                       } else if (typeof current === 'string') {
                         normalizedInitial = normalizeString(initial);
                         if (current.trim() !== normalizedInitial.trim()) {
-                          console.log(`Changement détecté pour ${key}:`, normalizedInitial, '->', current);
                           return true;
                         }
                       } else {
                         if (String(current) !== String(normalizedInitial)) {
-                          console.log(`Changement détecté pour ${key}:`, normalizedInitial, '->', current);
                           return true;
                         }
                       }
                     }
-                    console.log('Aucun changement détecté');
                     return false;
                   };
                   
@@ -4104,10 +4086,7 @@ setSelectedPackVisiteur(null);
                     }
                   });
                   
-                  console.log('Modifications détectées, envoi de la mise à jour des paramètres:', paramsToUpdate);
-                  
-                  const response = await updateParametres(paramsToUpdate, token!);
-                  console.log('Réponse de la mise à jour:', response.data);
+                  await updateParametres(paramsToUpdate, token!);
                   
                   // Mettre à jour les paramètres localement AVANT le rechargement pour éviter le décochage
                   // Cela préserve les valeurs que l'utilisateur vient de modifier
@@ -4204,7 +4183,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                     checked={parametres.wave_active === '1'}
                     onChange={(e) => {
                       const newValue = e.target.checked ? '1' : '0';
-                      console.log('Wave checkbox changé:', e.target.checked, '-> valeur:', newValue);
                       setParametres({ ...parametres, wave_active: newValue });
                     }}
                     className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4227,7 +4205,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.tiktok_active === '1'}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('TikTok checkbox changé:', e.target.checked, '-> valeur:', newValue);
                         setParametres({ ...parametres, tiktok_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4254,7 +4231,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.instagram_active === '1'}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('Instagram checkbox changé:', e.target.checked, '-> valeur:', newValue);
                         setParametres({ ...parametres, instagram_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4281,7 +4257,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.whatsapp_active === '1'}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('WhatsApp checkbox changé:', e.target.checked, '-> valeur:', newValue);
                         setParametres({ ...parametres, whatsapp_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4315,7 +4290,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.gmail_active === '1'}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('Gmail checkbox changé:', e.target.checked, '-> valeur:', newValue);
                         setParametres({ ...parametres, gmail_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4363,7 +4337,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.alerte_fetes_active === '1' || parametres.alerte_fetes_active === 1}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('Alerte fêtes checkbox changé:', e.target.checked, '-> valeur:', newValue);
                         setParametres({ ...parametres, alerte_fetes_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4405,7 +4378,6 @@ setParametresInitiaux((prev: Record<string, any>) => {
                       checked={parametres.maintenance_active === '1' || parametres.maintenance_active === 1}
                       onChange={(e) => {
                         const newValue = e.target.checked ? '1' : '0';
-                        console.log('Maintenance changé à:', newValue);
                         setParametres({ ...parametres, maintenance_active: newValue });
                       }}
                       className="w-4 h-4 text-[#D4AF37] border-[#D4A574] rounded focus:ring-[#D4AF37]"
@@ -4752,28 +4724,22 @@ function ContenuEditor({ page, token, label, placeholder }: { page: string; toke
     try {
       // Charger depuis l'API admin (contenu éditable)
       const res = await getContenusLegaux(token);
-      console.log('✅ Contenus chargés:', res.data);
       
       if (res.data && typeof res.data === 'object') {
         const contenus = res.data;
-        console.log('📄 Page recherchée:', page);
-        console.log('📋 Contenu trouvé:', contenus[page]);
         
         // La route retourne toujours les pages attendues, même si elles n'existent pas encore
         if (contenus[page] !== undefined) {
           // Le contenu existe dans la réponse (même si vide ou null)
           const contenuExistant = contenus[page]?.contenu || '';
-          console.log('✅ Contenu chargé:', contenuExistant.length, 'caractères');
           setContenu(contenuExistant);
           setInitialContent(contenuExistant);
         } else {
-          console.log('⚠️ Page non trouvée dans la réponse');
           // La page n'est pas dans la réponse, on laisse le champ vide
           setContenu('');
           setInitialContent('');
         }
       } else {
-        console.log('⚠️ Format de réponse inattendu');
         setContenu('');
         setInitialContent('');
       }
@@ -4808,11 +4774,7 @@ function ContenuEditor({ page, token, label, placeholder }: { page: string; toke
     setSaving(true);
     setMessage(null);
     try {
-      console.log('💾 Sauvegarde du contenu pour la page:', page);
-      console.log('📝 Taille du contenu:', contenu.length, 'caractères');
-      
-      const response = await updateContenuLegal(page, contenu, token);
-      console.log('✅ Réponse de sauvegarde:', response.data);
+      await updateContenuLegal(page, contenu, token);
       
       // Recharger le contenu pour vérifier que ça a bien été sauvegardé
       await loadContenu();

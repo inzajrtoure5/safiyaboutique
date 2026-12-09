@@ -123,7 +123,6 @@ export default function PanierPage() {
       const waveActiveValue = parametres.wave_active;
       // Vérification STRICTE: uniquement '1' ou 1 = actif
       const waveActiveStatus = (waveActiveValue === '1' || waveActiveValue === 1);
-      console.log('Wave check initial - valeur brute:', waveActiveValue, 'type:', typeof waveActiveValue, '-> actif:', waveActiveStatus);
       // S'assurer que c'est bien false si ce n'est pas explicitement '1' ou 1
       setWaveActive(waveActiveStatus === true);
     }).catch((err) => {
@@ -139,7 +138,6 @@ export default function PanierPage() {
         const waveActiveValue = parametres.wave_active;
         // Vérification STRICTE: SEULEMENT '1' ou 1 = actif, tout le reste = false
         const waveActiveStatus = (waveActiveValue === '1' || waveActiveValue === 1);
-        console.log('Wave check périodique - valeur:', waveActiveValue, 'type:', typeof waveActiveValue, '-> actif:', waveActiveStatus);
         // Forcer à false si ce n'est pas explicitement '1' ou 1
         setWaveActive(waveActiveStatus === true);
       } catch (err) {
@@ -153,7 +151,6 @@ export default function PanierPage() {
     
     // Récupérer TOUTES les communes avec leurs prix de livraison (actives uniquement)
     getFraisLivraisonPublic().then((res) => {
-      console.log('Communes chargées:', res.data);
       setCommunes(res.data || []);
     }).catch((err) => {
       console.error('Erreur lors de la récupération des communes:', err);

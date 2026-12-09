@@ -54,8 +54,6 @@ router.put('/:id', authenticate, (req, res) => {
     }
   }
   
-  console.log(`Mise à jour commune ID ${req.params.id}: prix=${prix}, actif=${actifValue} (valeur reçue: ${actif})`);
-
   db.run(
     'UPDATE frais_livraison_communes SET prix = ?, actif = ?, updated_at = NOW() WHERE id = ?',
     [prix, actifValue, req.params.id],
@@ -64,7 +62,6 @@ router.put('/:id', authenticate, (req, res) => {
         console.error('Erreur lors de la mise à jour du prix de livraison:', err);
         return res.status(500).json({ error: 'Erreur serveur' });
       }
-      console.log(`Commune ID ${req.params.id} mise à jour: ${this.changes} ligne(s) modifiée(s)`);
       res.json({ message: 'Prix de livraison mis à jour avec succès', actif: actifValue });
     }
   );

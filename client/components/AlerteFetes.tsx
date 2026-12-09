@@ -14,15 +14,12 @@ export default function AlerteFetes() {
     const loadAlerte = async () => {
       try {
         const response = await axios.get(`${API_URL}/parametres/public`);
-        console.log('Alerte fêtes check response:', response.data);
         
         // Vérification STRICTE : seulement '1' signifie actif, tout le reste est inactif
         const activeValue = response.data.alerte_fetes_active;
         const active = activeValue === '1' || activeValue === 1;
         const texte = response.data.alerte_fetes_texte || '';
         const reduction = parseInt(response.data.alerte_fetes_reduction || '0');
-        
-        console.log('Alerte fêtes - activeValue:', activeValue, 'active:', active, 'texte:', texte, 'reduction:', reduction);
         
         setIsActive(active);
         setTexte(texte);
@@ -34,7 +31,6 @@ export default function AlerteFetes() {
         
         // Si le texte actuel est différent du texte vu précédemment, réinitialiser le flag
         if (texteVu && texteActuel !== '' && texteActuel !== texteVu) {
-          console.log('Texte de l\'alerte a changé, réinitialisation du flag');
           sessionStorage.removeItem('alerte_fetes_vue');
           sessionStorage.removeItem('alerte_fetes_texte_vu');
         }
@@ -65,7 +61,6 @@ export default function AlerteFetes() {
     // Enregistrer que l'alerte a été vue ET stocker le texte actuel pour détecter les changements futurs
     sessionStorage.setItem('alerte_fetes_vue', 'true');
     sessionStorage.setItem('alerte_fetes_texte_vu', texte.trim());
-    console.log('Alerte fermée, texte enregistré:', texte.trim());
   };
 
   // Ne pas afficher si l'alerte n'est pas active, pas visible, ou si le texte est vide

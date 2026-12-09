@@ -156,7 +156,6 @@ router.get('/parametres', authenticate, (req, res) => {
       }
     });
     
-    console.log('Paramètres admin retournés:', Object.keys(parametres).filter(k => k.includes('_active')).map(k => `${k}=${parametres[k]}`).join(', '));
     res.json(parametres);
   });
 });
@@ -201,8 +200,6 @@ router.put('/parametres', authenticate, (req, res) => {
     contact_adresse, contact_telephone, contact_horaires_jour, contact_horaires_heure,
     accueil_titre, accueil_description
   } = bodyData;
-
-  console.log('Requête de mise à jour des paramètres reçue:', Object.keys(bodyData));
 
   const updates = [];
   
@@ -344,12 +341,9 @@ router.put('/parametres', authenticate, (req, res) => {
           if (completed === updates.length) {
             return res.status(500).json({ error: errorMessage });
           }
-        } else {
-          console.log(`✅ ${cle} mis à jour avec succès`);
         }
 
         if (completed === updates.length && !hasError) {
-          console.log('✅ Tous les paramètres ont été mis à jour avec succès');
           res.json({ message: 'Paramètres mis à jour avec succès' });
         }
       }
@@ -749,9 +743,6 @@ router.put('/contenus-legaux/:page', authenticate, (req, res) => {
   const { page } = req.params;
   const { contenu } = req.body;
   
-  console.log(`📝 Mise à jour du contenu pour la page: ${page}`);
-  console.log(`📏 Taille du contenu reçu: ${contenu ? contenu.length : 0} caractères`);
-  
   // Permettre les chaînes vides (utilisateur peut vouloir vider le contenu)
   if (contenu === undefined || contenu === null || typeof contenu !== 'string') {
     console.error('❌ Erreur: Le contenu doit être une chaîne de caractères');
@@ -767,7 +758,6 @@ router.put('/contenus-legaux/:page', authenticate, (req, res) => {
     
     if (existing) {
       // Mettre à jour
-      console.log(`✅ Mise à jour du contenu existant (ID: ${existing.id})`);
       db.run(
         'UPDATE contenus_legaux SET contenu = ?, updated_at = NOW() WHERE page = ?',
         [contenu, page],
@@ -776,7 +766,6 @@ router.put('/contenus-legaux/:page', authenticate, (req, res) => {
             console.error('❌ Erreur lors de la mise à jour:', err);
             return res.status(500).json({ error: 'Erreur lors de la mise à jour' });
           }
-          console.log(`✅ Contenu mis à jour avec succès (${this.changes} ligne(s) modifiée(s))`);
           res.json({ 
             message: 'Contenu mis à jour avec succès', 
             page, 
@@ -786,7 +775,6 @@ router.put('/contenus-legaux/:page', authenticate, (req, res) => {
       );
     } else {
       // Créer
-      console.log(`➕ Création d'un nouveau contenu pour la page: ${page}`);
       db.run(
         'INSERT INTO contenus_legaux (page, contenu, updated_at) VALUES (?, ?, NOW())',
         [page, contenu],
@@ -795,7 +783,6 @@ router.put('/contenus-legaux/:page', authenticate, (req, res) => {
             console.error('❌ Erreur lors de la création:', err);
             return res.status(500).json({ error: 'Erreur lors de la création' });
           }
-          console.log(`✅ Contenu créé avec succès (ID: ${this.lastID})`);
           res.json({ 
             message: 'Contenu créé avec succès', 
             page, 

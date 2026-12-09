@@ -237,7 +237,6 @@ router.get('/parametres', (req, res) => {
       }
     }
     
-    console.log('Paramètres pack - wave_active normalisé:', parametres.wave_active);
     // Retourner directement les paramètres (pas dans un objet data)
     res.json(parametres);
   });

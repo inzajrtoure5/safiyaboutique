@@ -104,9 +104,6 @@ export default function Footer() {
                     target.style.display = 'none';
                   };
                 }}
-                onLoad={() => {
-                  console.log('✅ Logo chargé avec succès dans le footer');
-                }}
               />
             </div>
             <p className="text-sm text-white/70 leading-relaxed mb-4 text-center sm:text-left">

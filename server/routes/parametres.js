@@ -62,7 +62,6 @@ router.get('/public', (req, res) => {
             // Tout le reste (y compris '0', '', null, undefined, false, 'true', etc.) = '0'
             result[paramName] = '0';
           }
-          console.log(`Paramètre ${paramName} normalisé: ${value} -> ${result[paramName]}`);
         }
       });
       
@@ -74,7 +73,6 @@ router.get('/public', (req, res) => {
         }
       }
       
-      console.log('Paramètres publics retournés:', result);
       res.json(result);
     }
   );

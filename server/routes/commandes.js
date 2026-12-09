@@ -68,8 +68,6 @@ router.post('/', (req, res) => {
         `, [nom, prenom, clientIp], (updateErr) => {
           if (updateErr) {
             console.error('Erreur lors de la mise à jour du visiteur:', updateErr);
-          } else {
-            console.log(`Visiteurs mis à jour avec nom/prénom pour IP: ${clientIp}`);
           }
         });
       }

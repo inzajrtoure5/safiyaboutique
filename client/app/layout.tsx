@@ -27,7 +27,6 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: 'SAFIYA BOUTIQUE - Luxe & Élégance',
   description: 'Boutique en ligne de luxe SAFIYA BOUTIQUE - Pagnes de qualité exceptionnelle',
-  // ✅ AJOUTER ICI - Favicon pour Render
   icons: {
     icon: '/logo/icon.ico',
     apple: '/logo/icon.ico',

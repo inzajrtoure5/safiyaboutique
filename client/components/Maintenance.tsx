@@ -31,11 +31,9 @@ export default function Maintenance() {
           // Ajouter un cache-busting pour éviter les problèmes de cache
           params: { _t: Date.now() }
         });
-        console.log('Maintenance check response:', response.data);
         // Vérifier explicitement que la valeur est '1' ou 1 ou true
         const maintenanceValue = response.data.maintenance_active;
         const maintenanceActive = maintenanceValue === '1' || maintenanceValue === 1 || maintenanceValue === true;
-        console.log('Maintenance valeur brute:', maintenanceValue, 'Maintenance active:', maintenanceActive);
         
         // Double vérification pour s'assurer qu'on n'est pas sur l'admin
         if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {

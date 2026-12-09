@@ -9,8 +9,6 @@ const router = express.Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage, limits: { fileSize: 50 * 1024 * 1024 } });
 
-// ...existing code...
-
 // Récupérer tous les articles (public)
 router.get('/', (req, res) => {
   const { type_id, search, page, limit } = req.query;
