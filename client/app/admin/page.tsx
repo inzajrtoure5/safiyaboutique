@@ -4326,7 +4326,7 @@ setParametresInitiaux((prev: Record<string, any>) => {
                     type="text"
                     value={parametres.gmail_url || ''}
                     onChange={(e) => setParametres({ ...parametres, gmail_url: e.target.value })}
-                    placeholder="mailto:contact@safiyaboutique.com"
+                    placeholder="mailto:contact.safiyaboutique@gmail.com"
                     className="w-full px-3 py-2 border rounded"
                   />
                   <p className="mt-1 luxury-text text-xs text-[#8B6F47]">

@@ -33,7 +33,7 @@ export default function Footer() {
           tiktok_url: data.tiktok_url && data.tiktok_url.trim() !== '' ? data.tiktok_url : 'https://www.tiktok.com/@safiyaboutique',
           instagram_url: data.instagram_url && data.instagram_url.trim() !== '' ? data.instagram_url : 'https://www.instagram.com/safiyaboutique',
           whatsapp_url: whatsappUrl && whatsappUrl.trim() !== '' ? whatsappUrl : 'https://wa.me/2250000000000',
-          gmail_url: data.gmail_url && data.gmail_url.trim() !== '' ? data.gmail_url : 'mailto:contact@safiyaboutique.com',
+          gmail_url: data.gmail_url && data.gmail_url.trim() !== '' ? data.gmail_url : 'mailto:contact.safiyaboutique@gmail.com',
           // Vérification stricte: seulement '1' ou 1 = actif (comme maintenance_active)
           tiktok_active: data.tiktok_active === '1' || data.tiktok_active === 1,
           instagram_active: data.instagram_active === '1' || data.instagram_active === 1,

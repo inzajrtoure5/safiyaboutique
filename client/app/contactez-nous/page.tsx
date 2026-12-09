@@ -30,7 +30,7 @@ export default function ContactezNousPage() {
         
         setSocialLinks({
           whatsapp_url: whatsappUrl,
-          gmail_url: data.gmail_url || 'mailto:contact-safiyaboutique@gmail.com',
+          gmail_url: data.gmail_url || 'mailto:contact.safiyaboutique@gmail.com',
           whatsapp_active: data.whatsapp_active === '1' || data.whatsapp_active === 1,
           gmail_active: data.gmail_active === '1' || data.gmail_active === 1,
         });

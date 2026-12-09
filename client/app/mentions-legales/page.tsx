@@ -94,7 +94,7 @@ export default function MentionsLegalesPage() {
             <p className="mb-2"><strong>IFU :</strong> Non encore attribué</p>
             <p className="mb-2"><strong>Siège social :</strong> Cocody Angré 8ᵉ tranche, Abidjan, Côte d'Ivoire</p>
             <p className="mb-2"><strong>Éditeur et responsable de publication :</strong> Kamate Mansonna</p>
-            <p className="mb-2"><strong>Email :</strong> contact-safiyaboutique@gmail.com</p>
+            <p className="mb-2"><strong>Email :</strong> contact.safiyaboutique@gmail.com</p>
             <p className="mb-0"><strong>Téléphone :</strong> +225 0505616042</p>
           </div>
         </section>

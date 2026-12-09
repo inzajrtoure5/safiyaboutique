@@ -103,7 +103,7 @@ export default function PolitiqueConfidentialitePage() {
             <p className="mb-2"><strong>Statut juridique :</strong> Auto-entrepreneur (Côte d'Ivoire)</p>
             <p className="mb-2"><strong>Siège social :</strong> Cocody Angré 8ᵉ tranche, Abidjan, Côte d'Ivoire</p>
             <p className="mb-2"><strong>Éditeur et responsable du traitement :</strong> Kamate Mansonna</p>
-            <p className="mb-2"><strong>Email :</strong> contact-safiyaboutique@gmail.com</p>
+            <p className="mb-2"><strong>Email :</strong> contact.safiyaboutique@gmail.com</p>
             <p className="mb-0"><strong>Téléphone :</strong> +225 0505616042</p>
           </div>
         </section>
@@ -202,7 +202,7 @@ export default function PolitiqueConfidentialitePage() {
               <li>Vous opposer au traitement</li>
             </ul>
             <p className="mb-4">
-              Pour exercer vos droits : <strong>contact-safiyaboutique@gmail.com</strong>
+              Pour exercer vos droits : <strong>contact.safiyaboutique@gmail.com</strong>
             </p>
           </div>
         </section>

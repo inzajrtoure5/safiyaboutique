@@ -32,6 +32,8 @@ router.get('/public', (req, res) => {
           // TOUS les _active doivent être désactivés par défaut ('0')
           // Les valeurs de la DB remplaceront les valeurs par défaut
           result[paramName] = '0'; // Désactivé par défaut pour tous
+        } else if (paramName === 'gmail_url') {
+          result[paramName] = 'mailto:contact.safiyaboutique@gmail.com';
         } else {
           result[paramName] = '';
         }

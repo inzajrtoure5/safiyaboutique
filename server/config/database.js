@@ -281,7 +281,7 @@ const init = async () => {
       ['tiktok_active', '1'],
       ['instagram_active', '1'],
       ['gmail_active', '1'],
-      ['gmail_url', ''],
+      ['gmail_url', 'mailto:contact.safiyaboutique@gmail.com'],
       ['contact_adresse', 'Cocody Angré 8ᵉ tranche, Abidjan, Côte d\'Ivoire'],
       ['contact_telephone', '+225 0505616042'],
       ['contact_horaires_jour', 'Lundi - Dimanche'],
@@ -297,6 +297,31 @@ const init = async () => {
     for (const [cle, valeur] of parametresDefaults) {
       await query(`INSERT IGNORE INTO parametres (cle, valeur) VALUES (?, ?)`, [cle, valeur]);
     }
+
+    await query(
+      `UPDATE parametres SET valeur = ? WHERE cle = 'gmail_url' AND valeur IN (?, ?, ?, ?)`,
+      [
+        'mailto:contact.safiyaboutique@gmail.com',
+        'contact-safiyaboutique@gmail.com',
+        'mailto:contact-safiyaboutique@gmail.com',
+        'contact@safiyaboutique.com',
+        'mailto:contact@safiyaboutique.com'
+      ]
+    );
+
+    await query(
+      `UPDATE contenus_legaux
+       SET contenu = REPLACE(REPLACE(contenu, ?, ?), ?, ?)
+       WHERE page IN (?, ?)`,
+      [
+        'contact-safiyaboutique@gmail.com',
+        'contact.safiyaboutique@gmail.com',
+        'contact@safiyaboutique.com',
+        'contact.safiyaboutique@gmail.com',
+        'mentions-legales',
+        'politique-confidentialite'
+      ]
+    );
 
     // Créer un admin par défaut
     const bcrypt = require('bcryptjs');
