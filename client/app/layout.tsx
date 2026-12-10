@@ -25,8 +25,34 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  title: 'SAFIYA BOUTIQUE - Luxe & Élégance',
-  description: 'Boutique en ligne de luxe SAFIYA BOUTIQUE - Pagnes de qualité exceptionnelle',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://safiyaboutique-o8gc.onrender.com'),
+  title: {
+    default: 'SAFIYA BOUTIQUE | Pagnes et mode en Côte d’Ivoire',
+    template: '%s | SAFIYA BOUTIQUE',
+  },
+  description: 'Découvrez les pagnes et articles de mode de SAFIYA BOUTIQUE, boutique en ligne en Côte d’Ivoire. Consultez le catalogue et commandez en ligne.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'fr_CI',
+    url: '/',
+    siteName: 'SAFIYA BOUTIQUE',
+    title: 'SAFIYA BOUTIQUE | Pagnes et mode en Côte d’Ivoire',
+    description: 'Découvrez les pagnes et articles de mode de SAFIYA BOUTIQUE, boutique en ligne en Côte d’Ivoire.',
+    images: [{ url: '/logo/LOGO.png', alt: 'Logo SAFIYA BOUTIQUE' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SAFIYA BOUTIQUE | Pagnes et mode en Côte d’Ivoire',
+    description: 'Découvrez les pagnes et articles de mode de SAFIYA BOUTIQUE, boutique en ligne en Côte d’Ivoire.',
+    images: ['/logo/LOGO.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: '/logo/icon.ico',
     apple: '/logo/icon.ico',

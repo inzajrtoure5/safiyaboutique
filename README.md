@@ -50,6 +50,7 @@ Créer `client/.env.local` pour indiquer l'URL de l'API :
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Le serveur crée les tables et les paramètres manquants au démarrage. La base MySQL elle-même doit déjà exister. Ne partagez pas les fichiers d'environnement ni les secrets Cloudinary ou JWT.
@@ -92,7 +93,7 @@ La base de données crée un compte administrateur initial `admin` avec un mot d
 Le backend et le frontend doivent être déployés comme deux services configurés pour communiquer :
 
 - Backend : `npm start`; définir les variables MySQL, Cloudinary, `JWT_SECRET`, `FRONTEND_URL` et `PORT` dans l'environnement d'hébergement.
-- Frontend : construire avec `npm run build` depuis `client/` et définir `NEXT_PUBLIC_API_URL` avec l'URL publique de l'API.
+- Frontend : construire avec `npm run build` depuis `client/` et définir `NEXT_PUBLIC_API_URL` avec l'URL publique de l'API ainsi que `NEXT_PUBLIC_SITE_URL` avec le domaine public du site.
 
 Les configurations Railway et Render présentes dans le dépôt démarrent le backend, pas le frontend. Le backend n'accepte que l'origine configurée dans `FRONTEND_URL`.
 
